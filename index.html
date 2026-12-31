@@ -1,150 +1,488 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RomStore | Fashion & More</title>
-  <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RomStore | Fashion & More</title>
+    <meta name="description" content="Descubre combos, bolsitas, charms, llaveros y tarjeteros en RomStore.">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* CATEGORÍAS */
+        .categories {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .categories h2 {
+            font-family: Georgia, serif;
+            color: var(--wine);
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px 15px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card span {
+            display: block;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            color: var(--wine);
+            font-family: Georgia, serif;
+        }
+
+        /* VENTANA PRÓXIMAMENTE */
+        .coming-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(30, 20, 26, 0.65);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .coming-modal.active {
+            display: flex;
+        }
+
+        .coming-content {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            padding: 40px 25px;
+            text-align: center;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .coming-content h2 {
+            color: var(--wine);
+            font-family: Georgia, serif;
+            margin: 15px 0;
+        }
+
+        .coming-content p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .coming-icon {
+            font-size: 40px;
+            color: var(--pink);
+        }
+
+        .coming-close {
+            position: absolute;
+            top: 10px;
+            right: 17px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .coming-button {
+            margin-top: 22px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: var(--pink);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .category-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .categories {
+                padding: 50px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <header class="header">
-    <a href="#inicio" class="logo">
-      <span>RomStore ✧</span>
-      <small>FASHION & MORE</small>
-    </a>
 
-    <nav class="nav">
-      <a href="#inicio">Inicio</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#combos">Combos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+    <!-- ENCABEZADO -->
+    <header class="header">
 
-    <div class="header-actions">
-      <button id="themeButton" class="theme-button">🌙 Modo oscuro</button>
-      <a class="instagram-button"
-         href="https://www.instagram.com/rom_store23/"
-         target="_blank" rel="noopener">Instagram ♡</a>
+        <a href="#inicio" class="logo">
+            <span>RomStore ✧</span>
+            <small>FASHION & MORE</small>
+        </a>
+
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#categorias">Catálogo</a>
+            <a href="#combos">Combos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button id="themeToggle" class="theme-button" type="button">
+                🌙 Modo oscuro
+            </button>
+
+            <a class="instagram-button"
+               href="https://www.instagram.com/rom_store23/"
+               target="_blank" rel="noopener noreferrer">
+                Instagram ♡
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="hero" id="inicio">
+
+            <p class="eyebrow">WELCOME TO ROMSTORE</p>
+
+            <h1>Pequeños detalles,<br>grandes momentos ♡</h1>
+
+            <p>
+                Bolsitas, charms y llaveros
+                para crear combinaciones únicas.
+            </p>
+
+            <a href="#categorias" class="main-button">
+                Explorar catálogo →
+            </a>
+
+        </section>
+
+        <!-- CUATRO CATEGORÍAS -->
+        <section id="categorias" class="categories">
+
+            <p class="eyebrow">DESCUBRE NUESTRA COLECCIÓN</p>
+
+            <h2>Explora nuestras categorías ♡</h2>
+
+            <div class="category-container">
+
+                <article class="category-card"
+                         onclick="mostrarProximamente()">
+                    <span>👜</span>
+                    <h3>Bolsas</h3>
+                </article>
+
+                <article class="category-card"
+                         onclick="mostrarProximamente()">
+                    <span>⭐</span>
+                    <h3>Charms</h3>
+                </article>
+
+                <article class="category-card"
+                         onclick="mostrarProximamente()">
+                    <span>🎀</span>
+                    <h3>Llaveros</h3>
+                </article>
+
+                <article class="category-card"
+                         onclick="mostrarProximamente()">
+                    <span>♡</span>
+                    <h3>Tarjeteros</h3>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTOS Y COMBOS -->
+        <section class="catalog-section">
+
+            <p class="eyebrow">SPECIAL COLLECTION</p>
+
+            <h2>Combos especiales ♡</h2>
+
+            <p class="section-description">
+                Combinaciones preparadas con detalles
+                únicos para cada estilo.
+            </p>
+
+            <div class="products-grid" id="combos">
+
+                <!-- COMBO CLÁSICO -->
+                <article class="product-card">
+
+                    <div class="carousel" data-gallery="clasico">
+
+                        <img class="carousel-image"
+                             src="images/clasico-1.webp"
+                             alt="Combo Clásico"
+                             data-gallery-image>
+
+                        <button class="carousel-arrow prev"
+                                aria-label="Imagen anterior">‹</button>
+
+                        <button class="carousel-arrow next"
+                                aria-label="Imagen siguiente">›</button>
+
+                        <div class="carousel-dots"></div>
+
+                        <span class="image-hint">
+                            Toca para ver los diseños ♡
+                        </span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Combo Clásico</h3>
+
+                        <p>1 bolsa, 1 pañuelo y 2 charms.</p>
+
+                        <strong class="price">$580 MXN</strong>
+
+                        <a class="whatsapp-button"
+                           href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Cl%C3%A1sico"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Consultar por WhatsApp
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- COMBO ESPECIAL -->
+                <article class="product-card">
+
+                    <div class="carousel" data-gallery="especial">
+
+                        <img class="carousel-image"
+                             src="images/especial-1.webp"
+                             alt="Combo Especial"
+                             data-gallery-image>
+
+                        <button class="carousel-arrow prev"
+                                aria-label="Imagen anterior">‹</button>
+
+                        <button class="carousel-arrow next"
+                                aria-label="Imagen siguiente">›</button>
+
+                        <div class="carousel-dots"></div>
+
+                        <span class="image-hint">
+                            Toca para ver los diseños ♡
+                        </span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Combo Especial</h3>
+
+                        <p>
+                            1 bolsa, 1 pañuelo, 2 charms
+                            y 1 llavero.
+                        </p>
+
+                        <strong class="price">$655 MXN</strong>
+
+                        <a class="whatsapp-button"
+                           href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Especial"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Consultar por WhatsApp
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- TARJETERO -->
+                <article class="product-card">
+
+                    <div class="carousel" data-gallery="tarjetero">
+
+                        <img class="carousel-image"
+                             src="images/tarjetero-1.webp"
+                             alt="Tarjetero"
+                             data-gallery-image>
+
+                        <button class="carousel-arrow prev"
+                                aria-label="Imagen anterior">‹</button>
+
+                        <button class="carousel-arrow next"
+                                aria-label="Imagen siguiente">›</button>
+
+                        <div class="carousel-dots"></div>
+
+                        <span class="image-hint">
+                            Toca para ver los diseños ♡
+                        </span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Tarjetero</h3>
+
+                        <p>
+                            Un accesorio práctico
+                            para llevar contigo.
+                        </p>
+
+                        <strong class="price">$160 MXN</strong>
+
+                        <a class="whatsapp-button"
+                           href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20un%20tarjetero"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Consultar por WhatsApp
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contact-section" id="contacto">
+
+            <p class="eyebrow">¿TE GUSTÓ ALGÚN DISEÑO?</p>
+
+            <h2>¡Hagamos tu combinación favorita!</h2>
+
+            <p>
+                Escríbenos para consultar disponibilidad
+                y personalizar tu combo.
+            </p>
+
+            <a class="main-button"
+               href="https://wa.me/526675048921"
+               target="_blank"
+               rel="noopener noreferrer">
+                Contactar por WhatsApp
+            </a>
+
+            <a class="contact-instagram"
+               href="https://www.instagram.com/rom_store23/"
+               target="_blank"
+               rel="noopener noreferrer">
+                @rom_store23
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p>© 2026 RomStore · Fashion & More ♡</p>
+    </footer>
+
+    <!-- VENTANA PRÓXIMAMENTE -->
+    <div class="coming-modal"
+         id="modalProximamente"
+         aria-hidden="true">
+
+        <div class="coming-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="comingTitle">
+
+            <button class="coming-close"
+                    type="button"
+                    onclick="cerrarProximamente()"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+            <div class="coming-icon">✧</div>
+
+            <h2 id="comingTitle">¡Próximamente!</h2>
+
+            <p>
+                Estamos preparando algo especial
+                para ti.
+            </p>
+
+            <p>Muy pronto podrás descubrir nuestra colección ♡</p>
+
+            <button class="coming-button"
+                    type="button"
+                    onclick="cerrarProximamente()">
+                ¡Entendido!
+            </button>
+
+        </div>
+
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <p class="eyebrow">FASHION & MORE</p>
-      <h1>Detalles que te hacen única ♡</h1>
-      <p>Encuentra tus accesorios favoritos y crea combinaciones a tu estilo.</p>
-      <a href="#catalogo" class="main-button">Explorar catálogo</a>
-    </section>
+    <!-- GALERÍA AMPLIADA -->
+    <div class="gallery-modal"
+         id="galleryModal"
+         aria-hidden="true">
 
-    <section class="catalog-section" id="catalogo">
-      <p class="eyebrow">NUESTRA COLECCIÓN</p>
-      <h2>Encuentra tu favorito</h2>
-      <p class="section-description">
-        Descubre nuestros combos y accesorios disponibles.
-      </p>
+        <button class="modal-close"
+                id="modalClose"
+                aria-label="Cerrar">
+            ×
+        </button>
 
-      <div class="products-grid" id="combos">
+        <button class="modal-arrow modal-prev"
+                id="modalPrev"
+                aria-label="Imagen anterior">
+            ‹
+        </button>
 
-        <!-- COMBO CLÁSICO -->
-        <article class="product-card">
-          <div class="carousel" data-gallery="clasico">
-            <img class="carousel-image"
-                 src="images/clasico-1.jpg"
-                 alt="Combo Clásico"
-                 data-gallery-image>
-            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
-            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
-            <div class="carousel-dots"></div>
-            <span class="image-hint">Toca para ver los diseños ♡</span>
-          </div>
+        <img id="modalImage"
+             src=""
+             alt="Fotografía del producto">
 
-          <div class="product-info">
-            <h3>Combo Clásico</h3>
-            <p>1 bolsa, 1 pañuelo y 2 charms.</p>
-            <strong class="price">$580 MXN</strong>
-            <a class="whatsapp-button"
-               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Cl%C3%A1sico"
-               target="_blank" rel="noopener">Consultar por WhatsApp</a>
-          </div>
-        </article>
+        <button class="modal-arrow modal-next"
+                id="modalNext"
+                aria-label="Imagen siguiente">
+            ›
+        </button>
 
-        <!-- COMBO ESPECIAL -->
-        <article class="product-card">
-          <div class="carousel" data-gallery="especial">
-            <img class="carousel-image"
-                 src="images/especial-1.jpg"
-                 alt="Combo Especial"
-                 data-gallery-image>
-            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
-            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
-            <div class="carousel-dots"></div>
-            <span class="image-hint">Toca para ver los diseños ♡</span>
-          </div>
+        <p class="modal-counter" id="modalCounter"></p>
 
-          <div class="product-info">
-            <h3>Combo Especial</h3>
-            <p>1 bolsa, 1 pañuelo, 2 charms y 1 llavero.</p>
-            <strong class="price">$655 MXN</strong>
-            <a class="whatsapp-button"
-               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Especial"
-               target="_blank" rel="noopener">Consultar por WhatsApp</a>
-          </div>
-        </article>
+    </div>
 
-        <!-- TARJETEROS -->
-        <article class="product-card">
-          <div class="carousel" data-gallery="tarjetero">
-            <img class="carousel-image"
-                 src="images/tarjetero-1.jpg"
-                 alt="Tarjetero"
-                 data-gallery-image>
-            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
-            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
-            <div class="carousel-dots"></div>
-            <span class="image-hint">Toca para ver los diseños ♡</span>
-          </div>
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
 
-          <div class="product-info">
-            <h3>Tarjetero</h3>
-            <p>Un accesorio práctico para llevar contigo.</p>
-            <strong class="price">$160 MXN</strong>
-            <a class="whatsapp-button"
-               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20un%20tarjetero"
-               target="_blank" rel="noopener">Consultar por WhatsApp</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="contact-section" id="contacto">
-      <p class="eyebrow">¿TE GUSTÓ ALGÚN DISEÑO?</p>
-      <h2>¡Hagamos tu combinación favorita!</h2>
-      <p>Escríbenos para consultar disponibilidad y personalizar tu combo.</p>
-      <a class="main-button"
-         href="https://wa.me/526675048921"
-         target="_blank" rel="noopener">Contactar por WhatsApp</a>
-      <a class="contact-instagram"
-         href="https://www.instagram.com/rom_store23/"
-         target="_blank" rel="noopener">@rom_store23</a>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>© 2026 RomStore · Fashion & More ♡</p>
-  </footer>
-
-  <!-- GALERÍA AMPLIADA -->
-  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
-    <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
-    <button class="modal-arrow modal-prev" id="modalPrev" aria-label="Anterior">‹</button>
-    <img id="modalImage" src="" alt="Fotografía del producto">
-    <button class="modal-arrow modal-next" id="modalNext" aria-label="Siguiente">›</button>
-    <p class="modal-counter" id="modalCounter"></p>
-  </div>
-
-  <script src="js/script.js"></script>
 </body>
 </html>
