@@ -1,470 +1,150 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>RomStore | Fashion & More</title>
-
-    <meta name="description"
-        content="Descubre bolsitas, charms, llaveros y tarjeteros en RomStore.">
-
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RomStore | Fashion & More</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-
-    <!-- ENCABEZADO -->
-    <header class="header">
-
-        <a href="#inicio" class="logo">
-            RomStore <span>✧</span>
-            <small>FASHION & MORE</small>
-        </a>
-
-        <nav class="navigation">
-            <a href="#inicio">Inicio</a>
-            <a href="#catalogo">Catálogo</a>
-            <a href="#combos">Combos</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
-
-        <div class="header-actions">
-
-            <button id="themeToggle" class="theme-toggle"
-                type="button" aria-label="Cambiar tema">
-                🌙 Modo oscuro
-            </button>
-
-            <a class="instagram-link"
-                href="https://www.instagram.com/rom_store23/"
-                target="_blank" rel="noopener noreferrer">
-                Instagram ♡
-            </a>
-
-        </div>
-
-    </header>
-
-
-    <main>
-
-        <!-- PRESENTACION PRINCIPAL -->
-        <section id="inicio" class="hero">
-
-            <div class="hero-content">
-
-                <p class="subtitle">WELCOME TO ROMSTORE</p>
-
-                <h1>
-                    Pequeños detalles,
-                    <br>grandes momentos.
-                </h1>
-
-                <p>
-                    Bolsitas, charms y llaveros
-                    para crear combinaciones únicas.
-                </p>
-
-                <a href="#catalogo" class="main-button">
-                    Explorar catálogo →
-                </a>
-
-            </div>
-
-            <div class="hero-image">
-
-                <div class="image-placeholder">
-
-                    <span>♡</span>
-
-                    <p>RomStore Fashion & More</p>
-
-                    <small>Tu estilo comienza aquí</small>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CATEGORIAS -->
-        <section id="catalogo" class="categories">
-
-            <p class="section-subtitle">
-                DESCUBRE NUESTRA COLECCIÓN
-            </p>
-
-            <h2>Explora nuestras categorías ♡</h2>
-
-            <div class="category-container">
-
-                <article class="category-card"
-                    onclick="mostrarProximamente()">
-
-                    <span>👜</span>
-                    <h3>Bolsas</h3>
-
-                </article>
-
-                <article class="category-card"
-                    onclick="mostrarProximamente()">
-
-                    <span>⭐</span>
-                    <h3>Charms</h3>
-
-                </article>
-
-                <article class="category-card"
-                    onclick="mostrarProximamente()">
-
-                    <span>🎀</span>
-                    <h3>Llaveros</h3>
-
-                </article>
-
-                <article class="category-card"
-                    onclick="mostrarProximamente()">
-
-                    <span>♡</span>
-                    <h3>Tarjeteros</h3>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- COMBOS -->
-        <section id="combos" class="combos">
-
-            <p class="section-subtitle">
-                SPECIAL COLLECTION
-            </p>
-
-            <h2>Combos especiales</h2>
-
-            <p>
-                Combinaciones preparadas con detalles
-                únicos para cada estilo.
-            </p>
-
-            <div class="products-container">
-
-                <!-- COMBO CLASICO -->
-                <article class="product-card">
-
-                    <div class="product-image">
-                        👜 🎀 ⭐
-                    </div>
-
-                    <div class="product-info">
-
-                        <h3>Combo Clásico</h3>
-
-                        <p>
-                            1 bolsa, 1 pañuelo y 2 charms.
-                        </p>
-
-                        <strong>$580 MXN</strong>
-
-                        <a href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20combo%20de%20bolsa%20con%20pa%C3%B1uelo%20y%202%20charms."
-                            target="_blank" rel="noopener noreferrer">
-
-                            Consultar por WhatsApp
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- COMBO ESPECIAL -->
-                <article class="product-card">
-
-                    <div class="product-image">
-                        👜 🎀 ⭐ ♡
-                    </div>
-
-                    <div class="product-info">
-
-                        <h3>Combo Especial</h3>
-
-                        <p>
-                            1 bolsa, 1 pañuelo, 2 charms
-                            y 1 llavero.
-                        </p>
-
-                        <strong>$655 MXN</strong>
-
-                        <a href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20combo%20con%20bolsa%2C%20pa%C3%B1uelo%2C%20charms%20y%20llavero."
-                            target="_blank" rel="noopener noreferrer">
-
-                            Consultar por WhatsApp
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- TARJETERO -->
-                <article class="product-card">
-
-                    <div class="product-image">
-                        ♡ ✧
-                    </div>
-
-                    <div class="product-info">
-
-                        <h3>Tarjetero</h3>
-
-                        <p>
-                            Un accesorio práctico
-                            para llevar contigo.
-                        </p>
-
-                        <strong>$160 MXN</strong>
-
-                        <a href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20un%20tarjetero."
-                            target="_blank" rel="noopener noreferrer">
-
-                            Consultar por WhatsApp
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- MENSAJE ESPECIAL -->
-        <section class="special-message">
-
-            <span>🎁</span>
-
-            <h2>Un detalle especial para ti</h2>
-
-            <p>
-                Encuentra tu combinación favorita
-                y dale un toque único a tu estilo.
-            </p>
-
-            <a href="https://www.instagram.com/rom_store23/"
-                target="_blank" rel="noopener noreferrer"
-                class="main-button">
-
-                Conoce RomStore
-
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- PIE DE PAGINA -->
-    <footer id="contacto">
-
-        <h2>RomStore ✧</h2>
-
-        <p>FASHION & MORE</p>
-
-        <p>Pequeños detalles, grandes momentos.</p>
-
-        <div class="footer-contact">
-
-            <a href="https://www.instagram.com/rom_store23/"
-                target="_blank" rel="noopener noreferrer">
-
-                Instagram: @rom_store23
-
-            </a>
-
-            <a href="https://wa.me/526675048921"
-                target="_blank" rel="noopener noreferrer">
-
-                WhatsApp: 667 504 8921
-
-            </a>
-
-            <a href="tel:+526675048921">
-                Llamar por teléfono
-            </a>
-
-        </div>
-
-        <p class="copyright">
-            © 2026 RomStore. Todos los derechos reservados.
-        </p>
-
-    </footer>
-
-
-    <!-- VENTANA PROXIMAMENTE -->
-    <div id="modalProximamente"
-        class="modal-overlay"
-        aria-hidden="true">
-
-        <div class="modal-content"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modalTitle">
-
-            <button class="modal-close"
-                onclick="cerrarProximamente()"
-                aria-label="Cerrar ventana">
-
-                ×
-
-            </button>
-
-            <div class="modal-icon">✧</div>
-
-            <h2 id="modalTitle">¡Próximamente!</h2>
-
-            <p>
-                Estamos preparando algo especial
-                para ti.
-            </p>
-
-            <span class="modal-heart">♡</span>
-
-            <button class="modal-button"
-                onclick="cerrarProximamente()">
-
-                ¡Entendido!
-
-            </button>
-
-        </div>
-
+  <header class="header">
+    <a href="#inicio" class="logo">
+      <span>RomStore ✧</span>
+      <small>FASHION & MORE</small>
+    </a>
+
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#combos">Combos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="themeButton" class="theme-button">🌙 Modo oscuro</button>
+      <a class="instagram-button"
+         href="https://www.instagram.com/rom_store23/"
+         target="_blank" rel="noopener">Instagram ♡</a>
     </div>
+  </header>
 
+  <main>
+    <section class="hero" id="inicio">
+      <p class="eyebrow">FASHION & MORE</p>
+      <h1>Detalles que te hacen única ♡</h1>
+      <p>Encuentra tus accesorios favoritos y crea combinaciones a tu estilo.</p>
+      <a href="#catalogo" class="main-button">Explorar catálogo</a>
+    </section>
 
-    <!-- FUNCIONES JAVASCRIPT -->
-    <script>
+    <section class="catalog-section" id="catalogo">
+      <p class="eyebrow">NUESTRA COLECCIÓN</p>
+      <h2>Encuentra tu favorito</h2>
+      <p class="section-description">
+        Descubre nuestros combos y accesorios disponibles.
+      </p>
 
-        // VENTANA PROXIMAMENTE
+      <div class="products-grid" id="combos">
 
-        function mostrarProximamente() {
+        <!-- COMBO CLÁSICO -->
+        <article class="product-card">
+          <div class="carousel" data-gallery="clasico">
+            <img class="carousel-image"
+                 src="images/clasico-1.jpg"
+                 alt="Combo Clásico"
+                 data-gallery-image>
+            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
+            <div class="carousel-dots"></div>
+            <span class="image-hint">Toca para ver los diseños ♡</span>
+          </div>
 
-            const modal = document.getElementById(
-                "modalProximamente"
-            );
+          <div class="product-info">
+            <h3>Combo Clásico</h3>
+            <p>1 bolsa, 1 pañuelo y 2 charms.</p>
+            <strong class="price">$580 MXN</strong>
+            <a class="whatsapp-button"
+               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Cl%C3%A1sico"
+               target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
+        </article>
 
-            modal.classList.add("active");
-            modal.setAttribute("aria-hidden", "false");
+        <!-- COMBO ESPECIAL -->
+        <article class="product-card">
+          <div class="carousel" data-gallery="especial">
+            <img class="carousel-image"
+                 src="images/especial-1.jpg"
+                 alt="Combo Especial"
+                 data-gallery-image>
+            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
+            <div class="carousel-dots"></div>
+            <span class="image-hint">Toca para ver los diseños ♡</span>
+          </div>
 
-        }
+          <div class="product-info">
+            <h3>Combo Especial</h3>
+            <p>1 bolsa, 1 pañuelo, 2 charms y 1 llavero.</p>
+            <strong class="price">$655 MXN</strong>
+            <a class="whatsapp-button"
+               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20el%20Combo%20Especial"
+               target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
+        </article>
 
+        <!-- TARJETEROS -->
+        <article class="product-card">
+          <div class="carousel" data-gallery="tarjetero">
+            <img class="carousel-image"
+                 src="images/tarjetero-1.jpg"
+                 alt="Tarjetero"
+                 data-gallery-image>
+            <button class="carousel-arrow prev" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-arrow next" aria-label="Imagen siguiente">›</button>
+            <div class="carousel-dots"></div>
+            <span class="image-hint">Toca para ver los diseños ♡</span>
+          </div>
 
-        function cerrarProximamente() {
+          <div class="product-info">
+            <h3>Tarjetero</h3>
+            <p>Un accesorio práctico para llevar contigo.</p>
+            <strong class="price">$160 MXN</strong>
+            <a class="whatsapp-button"
+               href="https://wa.me/526675048921?text=Hola%2C%20me%20interesa%20un%20tarjetero"
+               target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
+        </article>
 
-            const modal = document.getElementById(
-                "modalProximamente"
-            );
+      </div>
+    </section>
 
-            modal.classList.remove("active");
-            modal.setAttribute("aria-hidden", "true");
+    <section class="contact-section" id="contacto">
+      <p class="eyebrow">¿TE GUSTÓ ALGÚN DISEÑO?</p>
+      <h2>¡Hagamos tu combinación favorita!</h2>
+      <p>Escríbenos para consultar disponibilidad y personalizar tu combo.</p>
+      <a class="main-button"
+         href="https://wa.me/526675048921"
+         target="_blank" rel="noopener">Contactar por WhatsApp</a>
+      <a class="contact-instagram"
+         href="https://www.instagram.com/rom_store23/"
+         target="_blank" rel="noopener">@rom_store23</a>
+    </section>
+  </main>
 
-        }
+  <footer class="footer">
+    <p>© 2026 RomStore · Fashion & More ♡</p>
+  </footer>
 
+  <!-- GALERÍA AMPLIADA -->
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+    <button class="modal-arrow modal-prev" id="modalPrev" aria-label="Anterior">‹</button>
+    <img id="modalImage" src="" alt="Fotografía del producto">
+    <button class="modal-arrow modal-next" id="modalNext" aria-label="Siguiente">›</button>
+    <p class="modal-counter" id="modalCounter"></p>
+  </div>
 
-        // CERRAR AL PRESIONAR FUERA DE LA VENTANA
-
-        document.getElementById("modalProximamente")
-            .addEventListener("click", function(event) {
-
-                if (event.target === this) {
-                    cerrarProximamente();
-                }
-
-            });
-
-
-        // CERRAR CON ESCAPE
-
-        document.addEventListener("keydown", function(event) {
-
-            if (event.key === "Escape") {
-                cerrarProximamente();
-            }
-
-        });
-
-
-        // MODO CLARO Y OSCURO
-
-        const themeToggle = document.getElementById("themeToggle");
-
-
-        // RECUPERAR EL TEMA GUARDADO
-
-        const temaGuardado = localStorage.getItem(
-            "romstore-theme"
-        );
-
-        if (temaGuardado === "dark") {
-
-            document.body.classList.add("dark-mode");
-
-        }
-
-
-        // ACTUALIZAR TEXTO DEL BOTON
-
-        function actualizarBotonTema() {
-
-            const oscuro = document.body.classList.contains(
-                "dark-mode"
-            );
-
-            themeToggle.textContent = oscuro
-                ? "☀️ Modo claro"
-                : "🌙 Modo oscuro";
-
-            themeToggle.setAttribute(
-                "aria-label",
-                oscuro ? "Activar modo claro" : "Activar modo oscuro"
-            );
-
-        }
-
-
-        actualizarBotonTema();
-
-
-        // CAMBIAR TEMA
-
-        themeToggle.addEventListener("click", function() {
-
-            document.body.classList.toggle("dark-mode");
-
-            const oscuro = document.body.classList.contains(
-                "dark-mode"
-            );
-
-            localStorage.setItem(
-                "romstore-theme",
-                oscuro ? "dark" : "light"
-            );
-
-            actualizarBotonTema();
-
-        });
-
-    </script>
-
+  <script src="js/script.js"></script>
 </body>
 </html>
